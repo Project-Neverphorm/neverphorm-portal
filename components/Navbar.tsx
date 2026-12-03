@@ -111,9 +111,29 @@ export default function Navbar() {
             )}
           </div>
 
-          <button onClick={() => setOpenModal('purpose')} className="hover:text-neutral-300">
-            Purpose
-          </button>
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenDropdown('purpose')}
+            onMouseLeave={() => setOpenDropdown(null)}
+          >
+            <button className="hover:text-neutral-300">Purpose</button>
+            {openDropdown === 'purpose' && (
+              <div className="absolute top-full left-0 bg-elevated rounded shadow-lg py-2 w-56 z-50">
+                <button
+                  onClick={() => { setOpenModal('purpose'); setOpenDropdown(null) }}
+                  className="block w-full text-left px-4 py-2 hover:bg-neutral-700"
+                >
+                  Dashboard
+                </button>
+                <button
+                  onClick={() => { setOpenModal('lpoc'); setOpenDropdown(null) }}
+                  className="block w-full text-left px-4 py-2 hover:bg-neutral-700 text-yellow-300"
+                >
+                  Leaning Pile of Cheezah
+                </button>
+              </div>
+            )}
+          </div>
 
           <button onClick={() => setOpenModal('calendar')} className="hover:text-neutral-300">
             Calendar
@@ -197,8 +217,12 @@ export default function Navbar() {
             <Link href="/dashboard/training" className="pl-2">Training</Link>
             <Link href="/dashboard/pipeline" className="pl-2">Pipeline</Link>
 
-            <button onClick={() => { setOpenModal('purpose'); setMobileMenuOpen(false) }} className="text-left">
-              Purpose
+            <p className="text-text-secondary text-xs uppercase pt-2">Purpose</p>
+            <button onClick={() => { setOpenModal('purpose'); setMobileMenuOpen(false) }} className="text-left pl-2">
+              Dashboard
+            </button>
+            <button onClick={() => { setOpenModal('lpoc'); setMobileMenuOpen(false) }} className="text-left pl-2 text-yellow-300">
+              Leaning Pile of Cheezah
             </button>
             <button onClick={() => { setOpenModal('calendar'); setMobileMenuOpen(false) }} className="text-left">
               Calendar
@@ -258,6 +282,33 @@ export default function Navbar() {
               </ul>
               <p>Everyone works at a different pace, and that&apos;s okay. Tasks and XP are balanced so progress stays fair across all roles.</p>
               <p>The goal is simple: make work feel clear, rewarding, and collaborative.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {openModal === 'lpoc' && (
+        <div
+          className="fixed inset-0 bg-background/70 flex items-center justify-center z-50"
+          onClick={() => setOpenModal(null)}
+        >
+          <div
+            className="bg-surface text-foreground p-8 rounded-lg max-w-md mx-4 max-h-[80vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-xl font-bold mb-4 text-yellow-300">Leaning Pile of Cheezah</h2>
+            <div className="text-neutral-300 text-sm leading-relaxed space-y-5">
+              <p>Leaning Pile of Cheezah is the side of the studio that makes small, cheap, and proudly dumb games.</p>
+              <p>What LPoC makes:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Short games you can finish in an evening</li>
+                <li>Cheap price tags</li>
+                <li>Corny, deadpan, or just plain stupid premises</li>
+                <li>Games made for laughs, and for streamers to riff on</li>
+              </ul>
+              <p>LPoC develops the games. Project Neverphorm publishes them. The bigger, more serious Neverphorm titles stay in the catalog for the long game.</p>
+              <p>No roadmaps, no pressure. If it&apos;s dumb and it&apos;s fun, it belongs here.</p>
+              <p className="text-xs text-text-secondary">Named after Bobby&apos;s &quot;Leaning Tower of Cheeza&quot; from A Goofy Movie.</p>
             </div>
           </div>
         </div>

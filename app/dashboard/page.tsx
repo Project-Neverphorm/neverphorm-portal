@@ -59,6 +59,7 @@ export default function DashboardPage() {
   const [showLogTask, setShowLogTask] = useState(false)
   const [showArchive, setShowArchive] = useState(false)
   const [showStudioLevels, setShowStudioLevels] = useState(false)
+  const [showLpocInfo, setShowLpocInfo] = useState(false)
   const [isManager, setIsManager] = useState(false)
   const [description, setDescription] = useState("");
   const [newTaskDescription, setNewTaskDescription] = useState("");
