@@ -298,7 +298,8 @@ export default function Navbar() {
           >
             <h2 className="text-xl font-bold mb-4 text-yellow-300">Leaning Pile of Cheezah</h2>
             <div className="text-neutral-300 text-sm leading-relaxed space-y-5">
-              <p>Leaning Pile of Cheezah is the side of the studio that makes small, cheap, and proudly dumb games.</p>
+              <p>Leaning Pile of Cheezah is the side of the studio that makes small, cheap, and dumb games.</p>
+              <p>Basically for games experimenting with certain mechanics and features but at dumbed down levels for testing.</p>
               <p>What LPoC makes:</p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>Short games you can finish in an evening</li>
