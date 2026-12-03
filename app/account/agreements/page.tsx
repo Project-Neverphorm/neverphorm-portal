@@ -106,7 +106,7 @@ export default function AgreementsPage() {
           <div className="mt-4 flex items-start gap-3 rounded-lg bg-background border border-border-default p-3">
             <span className="text-brand"><ChatIcon className="w-5 h-5" /></span>
             <p className="text-xs text-text-secondary">
-              Questions about any agreement? Reach out to Cody or Matt before signing. Nothing is final until
+              Questions about any agreement? Reach out to Cody before signing. Nothing is final until
               everyone understands it.
             </p>
           </div>

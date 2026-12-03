@@ -122,7 +122,7 @@ export const handbook: Part[] = [
           {
             heading: 'Accommodations',
             body: [
-              'If you need an accommodation because of a disability, religious practice, or anything else, talk to Cody (Owner) or Matt (Business Operations). We will work with you to find something that works, and the conversation stays private.',
+              'If you need an accommodation because of a disability, religious practice, or anything else, talk to Cody (Owner). We will work with you to find something that works, and the conversation stays private.',
             ],
           },
         ],
@@ -170,7 +170,6 @@ export const handbook: Part[] = [
             heading: 'How to report',
             bullets: [
               'Talk to Cody directly, in person, by call, or by private message.',
-              'If the concern involves Cody, talk to Matt (Business Operations) instead.',
               'You can report something that happened to you or something you saw happen to someone else.',
               'You do not need proof to report. Just tell us what happened.',
             ],
@@ -725,7 +724,7 @@ export const handbook: Part[] = [
         sections: [
           {
             bullets: [
-              'Get approval from Cody or Matt before spending money on behalf of the studio.',
+              'Get approval from Cody before spending money on behalf of the studio.',
               'Keep receipts for everything and submit them within 30 days.',
               'Approved expenses are reimbursed in the next payout cycle.',
               'Personal expenses are never charged to studio accounts.',
