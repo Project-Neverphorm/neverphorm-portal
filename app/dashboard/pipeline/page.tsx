@@ -28,6 +28,7 @@ import {
 import { CSS } from '@dnd-kit/utilities'
 
 type Scope = 'Tiny' | 'Small' | 'Medium' | 'Big' | 'Massive'
+type Label = 'neverphorm' | 'cheezah'
 
 type Game = {
   id: string
@@ -36,6 +37,7 @@ type Game = {
   title: string
   status: 'Released' | 'In Development' | 'Planned' | 'Concept' | 'Paused'
   scope: Scope | null
+  label: Label
   blurb: string | null
   description: string | null
   engine: string | null
@@ -47,6 +49,7 @@ type FormState = {
   title: string
   status: Game['status']
   scope: Scope | ''
+  label: Label
   blurb: string
   description: string
   engine: string
@@ -76,10 +79,21 @@ const SCOPE_STYLES: Record<Scope, string> = {
   'Massive': 'border-red-500/50 text-red-300',
 }
 
+const LABELS: { value: Label; name: string }[] = [
+  { value: 'neverphorm', name: 'Project Neverphorm' },
+  { value: 'cheezah', name: 'Leaning Pile of Cheezah' },
+]
+
+const LABEL_STYLES: Record<Label, { text: string; className: string }> = {
+  neverphorm: { text: 'Neverphorm', className: 'border-brand/50 text-brand' },
+  cheezah: { text: 'LPoC', className: 'border-yellow-400/50 text-yellow-300' },
+}
+
 const emptyForm: FormState = {
   title: '',
   status: 'Planned',
   scope: '',
+  label: 'neverphorm',
   blurb: '',
   description: '',
   engine: '',
@@ -138,6 +152,14 @@ function GameForm({
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
+        <select 
+          value={form.label}
+          onChange={(e) => setForm({ ...form, label: e.target.value as Label })}
+          className={inputClass}>
+          {LABELS.map((l) => (
+          <option key={l.value} value={l.value}>{l.name}</option>
+        ))}
+      </select>
       </div>
       <input
         value={form.blurb}
@@ -226,7 +248,10 @@ function GameView({
       </div>
       {game.blurb && <p className="text-brand text-sm mb-2">{game.blurb}</p>}
       {game.description && <p className="text-sm text-neutral-300 mb-3">{game.description}</p>}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-secondary">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
+        <span className={`rounded-full px-2 py-0.5 border ${LABEL_STYLES[game.label ?? 'neverphorm'].className}`}>
+          {LABEL_STYLES[game.label ?? 'neverphorm'].text}
+        </span>
         {game.engine && <span>{game.engine}</span>}
         {game.price && <span>{game.price}</span>}
         {game.platforms && <span>{game.platforms}</span>}
@@ -443,6 +468,7 @@ export default function PipelinePage() {
       title: game.title,
       status: game.status,
       scope: game.scope ?? '',
+      label: game.label ?? '',
       blurb: game.blurb ?? '',
       description: game.description ?? '',
       engine: game.engine ?? '',
@@ -470,6 +496,7 @@ export default function PipelinePage() {
         title: form.title,
         status: form.status,
         scope: form.scope || null,
+        label: form.label,
         blurb: form.blurb,
         description: form.description,
         engine: form.engine,
