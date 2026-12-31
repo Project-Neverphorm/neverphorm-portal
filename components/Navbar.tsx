@@ -309,6 +309,7 @@ export default function Navbar() {
               </ul>
               <p>LPoC develops the games. Project Neverphorm publishes them. The bigger, more serious Neverphorm titles stay in the catalog for the long game.</p>
               <p>No roadmaps, no pressure. If it&apos;s dumb and it&apos;s fun, it belongs here.</p>
+              <p>**Note: May not ever be in use due to the fact that platforms are and have been taking down low-effort content, not that this would be that, but this name is for cheesy stupid games with real experimental features and mechanics. Just very scoped and sized down to one silly game.</p>
               <p className="text-xs text-text-secondary">Named after Bobby&apos;s &quot;Leaning Tower of Cheeza&quot; from A Goofy Movie.</p>
             </div>
           </div>
